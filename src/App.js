@@ -1,24 +1,22 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Button from "./UI/Button";
+import UserItem from "./components/UserItem";
 
 function App() {
+  const [showUser,setShowUser] = useState(false);
+  function handleButtonClick(){
+    setShowUser((prev)=> !prev);
+  }
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <>
+    {!showUser? <Button onClick={handleButtonClick}>Show User</Button>:
+    <div className="container">
+      <Button onClick={handleButtonClick}>Hide User</Button>
+      <UserItem />
     </div>
+    }
+    
+    </>
   );
 }
 
