@@ -2,10 +2,32 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
+import userContext from './store/user-context';
+
+const dummyUser = [
+    {
+        id:1,
+        name:"Thomas shelby",
+    },
+    {
+        id:2,
+        name:"Arthur shelby",
+    },
+    {
+        id:3,
+        name:"John shelby",
+    },
+    {
+        id:4,
+        name:"Finn shelby",
+    }
+];
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
+    <userContext.Provider value={{users:dummyUser}}>
     <App />
+    </userContext.Provider>
 );
 // Lifecycle Methods (Class Components)
 //

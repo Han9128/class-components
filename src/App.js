@@ -1,28 +1,26 @@
 import React, { Component} from "react";
 import Button from "./UI/Button";
 import UserItem from "./components/UserItem";
+import userContext from "./store/user-context";
 import "./app.css"
 
-const dummyUser = [
-    {
-        id:1,
-        name:"Thomas shelby",
-    },
-    {
-        id:2,
-        name:"Arthur shelby",
-    },
-    {
-        id:3,
-        name:"John shelby",
-    },
-    {
-        id:4,
-        name:"Finn shelby",
-    }
-];
+
 
 class App extends Component{
+  // In class components, we cannot use hooks like useContext.
+// Instead, we assign the Context object to static contextType.
+// This allows us to access context values using `this.context`
+// anywhere in the class (lifecycle methods, event handlers, render).
+
+// In class components, `static contextType` can be used to access
+// only ONE context object.
+// If multiple contexts are required, we must use Context Consumers
+// and nest them inside the render method.
+// This limitation does not exist in functional components,
+// where multiple contexts can be accessed using useContext().
+
+  static contextType = userContext;
+
   constructor(){
     super();
     this.state = {
@@ -60,7 +58,7 @@ class App extends Component{
 
   componentDidMount(){
     this.setState({
-      filteredUser: dummyUser
+      filteredUser: this.context.users
     })
   }
 
@@ -76,14 +74,40 @@ class App extends Component{
     if(prevState.searchText !== this.state.searchText){
       // console.log("running");
         this.setState({
-        filteredUser: dummyUser.filter((user)=>user.name.toLowerCase().includes(this.state.searchText))
+        filteredUser: this.context.users.filter((user)=>user.name.toLowerCase().includes(this.state.searchText))
       })
     }
   }
 
   render(){
+
+    // if we have to use context inside render then we can wrap the entire jsx return in a consume as shown
+    // then define an anonymous function and pass an argument that will have the context properties. 
+    // This method can also be used for functional component. but here we don't have to use inside 
+    // we need context outside render so there is another method for that which is shown above
+    
+    // return (
+    // <userContext.Consumer>
+    //   {(userCtx)=>{
+    //     return  <>
+    // {!this.state.showUser? <Button onClick={this.handleButtonClick}>Show User</Button>:
+    // <div className="container">
+    //   <div className="search">
+    //     <input type="text" placeholder="search user" value = {this.state.searchText} onChange={this.handleSearchChange}></input>
+    //   </div>
+    //   <Button onClick={this.handleButtonClick}>Hide User</Button>
+    //   <UserItem users={this.state.filteredUser} />
+    // </div>
+    // }
+    
+    // </>
+    //   }}
+   
+    // </userContext.Consumer>
+    // )
+
     return (
-    <>
+        <>
     {!this.state.showUser? <Button onClick={this.handleButtonClick}>Show User</Button>:
     <div className="container">
       <div className="search">
@@ -94,7 +118,8 @@ class App extends Component{
     </div>
     }
     
-    </>)
+    </>
+    )
   }
 }
 
