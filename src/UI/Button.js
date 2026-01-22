@@ -1,14 +1,25 @@
 
-import React from "react";
+import React, { Component } from "react";
 import "./button.css"
 
-function Button({children,onClick}){
+class Button extends Component{
 
-    return (
+    render(){
+        return (
         <div className="btn">
-        <button onClick={onClick} >{children}</button>
+        <button onClick={this.props.onClick} >{this.props.children}</button>
         </div>
     )
+    }
 }
+
+// function Button({children,onClick}){
+
+//     return (
+//         <div className="btn">
+//         <button onClick={onClick} >{children}</button>
+//         </div>
+//     )
+// }
 
 export default Button;
